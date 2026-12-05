@@ -51,7 +51,7 @@ svg{display:block}
 .chipbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 10px;background:var(--chip);border-radius:8px;font:500 14px var(--IS);box-shadow:0 4px 16px rgba(26,26,51,.03)}
 .chipbtn .cube{transition:transform .6s var(--ease)}.chipbtn:hover .cube{transform:rotate(90deg)}
 /* BODY */
-.body{background:linear-gradient(180deg,#F6F4EF,#FFFFFF);padding:36px 16px 0;margin-top:-16px;display:flex;flex-direction:column;gap:40px;position:relative;z-index:2;border-bottom-left-radius:20px;border-bottom-right-radius:20px;overflow:hidden}
+.body{background:linear-gradient(180deg,#F6F4EF,#FFFFFF);padding:36px 16px 40px;margin-top:-16px;display:flex;flex-direction:column;gap:40px;position:relative;z-index:2;border-bottom-left-radius:20px;border-bottom-right-radius:20px;overflow:hidden}
 h1,h2{font-family:var(--IS);font-weight:600;font-size:20px;line-height:24px;margin:0;letter-spacing:-.01em}
 .ov p{margin:8px 0 0;font:400 14px/20px var(--IS);color:var(--muted)}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -107,17 +107,19 @@ h1,h2{font-family:var(--IS);font-weight:600;font-size:20px;line-height:24px;marg
 .sheet.open{transform:translate(-50%,0);visibility:visible;transition:transform .55s var(--spring),visibility 0s}
 .sheet.dragging{transition:none}
 @media (min-width:431px){.sheet{top:24px;bottom:24px;border-radius:28px;overflow:hidden}}
+#v3d.sheet{top:calc(env(safe-area-inset-top,0px) + 115px);bottom:0;height:auto;border-top-left-radius:20px;border-top-right-radius:20px}
+@media (min-width:431px){#v3d.sheet{top:calc(24px + env(safe-area-inset-top,0px) + 115px);bottom:24px;border-radius:20px 20px 28px 28px}}
 .grab{flex:0 0 auto;padding:8px 16px 0;touch-action:none;cursor:grab}
 .handle{width:40px;height:5px;border-radius:5px;background:#D9D9D9;margin:0 auto 6px}
 .sheet-top{display:flex;justify-content:flex-end}
 .xbtn{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#fff;border:1px solid rgba(227,227,227,.4);box-shadow:0 4px 16px rgba(26,26,51,.05);position:relative}
 .xbtn::after{content:"";position:absolute;inset:-6px}
 /* 3D */
-#v3d .stage{flex:1;position:relative}
+#v3d .stage{flex:1 1 auto;min-height:0;position:relative}
 #v3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
 #v3d canvas:active{cursor:grabbing}
-.hint{display:flex;align-items:center;justify-content:center;gap:8px;height:60px;font:400 14px var(--IS);color:#6B7280}
-.hint svg{opacity:1;color:#6B7280;fill:#6B7280;flex:0 0 auto}
+.hint{display:flex;align-items:center;justify-content:center;gap:8px;flex:0 0 60px;height:60px;font:400 14px var(--IS);color:#6B7280}
+.hint svg{opacity:1;color:#6B7280;fill:none;flex:0 0 auto;display:block;width:16px;height:16px}
 .hint.nudge svg{animation:wig .9s ease-out 1}
 @keyframes wig{0%,100%{transform:translateX(0)}50%{transform:translateX(5px) rotate(8deg)}}
 .v3d-title{position:absolute;left:16px;top:6px;font:600 20px var(--IS)}
@@ -344,17 +346,7 @@ textarea.inp{height:167px;padding:12px;resize:none;line-height:20px}
     <div class="dim-lab" id="dimW">W 50 mm</div>
     <div class="views3d" id="views3d"><button data-v="front" class="on">Front</button><button data-v="side">Side</button><button data-v="top">Socket</button><button data-v="back">Pins</button></div>
   </div>
-  <div class="hint" id="hint"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_4476_2029)">
-<path d="M12.4594 7.38785C12.2905 7.43263 12.131 7.50736 11.9885 7.60848C11.7679 7.35385 11.4659 7.18339 11.1339 7.126C10.8019 7.06861 10.4602 7.12783 10.1669 7.29361L9.87167 6.19185C9.77145 5.81783 9.52676 5.49893 9.19142 5.30533C8.85608 5.11172 8.45757 5.05925 8.08354 5.15947C7.70952 5.25969 7.39063 5.50438 7.19702 5.83972C7.00341 6.17506 6.95095 6.57358 7.05117 6.9476L7.84034 9.89282C7.53873 9.69009 7.17235 9.60713 6.81283 9.66015C6.45331 9.71318 6.12648 9.89838 5.89625 10.1796C5.66601 10.4607 5.54891 10.8177 5.56785 11.1806C5.58678 11.5435 5.74038 11.8863 5.99862 12.142L6.30217 12.4499C8.51985 14.7011 9.53276 15.7296 11.7046 15.1476C12.7792 14.8584 13.6952 14.1547 14.2517 13.191C14.8081 12.2272 14.9595 11.082 14.6726 10.0068L14.2475 8.42022C14.1473 8.0462 13.9026 7.72731 13.5673 7.5337C13.2319 7.3401 12.8334 7.28763 12.4594 7.38785ZM13.6149 10.2902C13.8269 11.0849 13.715 11.9313 13.3037 12.6436C12.8924 13.356 12.2154 13.8761 11.4211 14.0899C9.92275 14.4914 9.33389 13.9667 7.08152 11.6794L6.77705 11.3699C6.7766 11.369 6.77632 11.3679 6.77623 11.3668C6.70777 11.2984 6.66932 11.2055 6.66933 11.1087C6.66934 11.0119 6.70781 10.919 6.77628 10.8506C6.84476 10.7821 6.93762 10.7436 7.03444 10.7437C7.13126 10.7437 7.22412 10.7821 7.29257 10.8506C7.29663 10.8552 7.30102 10.8592 7.30552 10.8637L8.48301 11.9652C8.57001 12.0457 8.68076 12.0957 8.79863 12.1079C8.9165 12.12 9.03513 12.0936 9.1367 12.0326C9.23827 11.9715 9.31731 11.8792 9.36193 11.7694C9.40656 11.6597 9.41437 11.5384 9.38419 11.4238L8.10886 6.66419C8.0838 6.57069 8.09692 6.47106 8.14532 6.38722C8.19372 6.30339 8.27344 6.24222 8.36695 6.21716C8.46046 6.19211 8.56008 6.20522 8.64392 6.25362C8.72775 6.30203 8.78893 6.38175 8.81398 6.47525L9.61697 9.47204C9.65455 9.6123 9.74631 9.73188 9.87206 9.80449C9.99781 9.87709 10.1473 9.89676 10.2875 9.85918C10.4278 9.8216 10.5474 9.72984 10.62 9.60409C10.6926 9.47833 10.7122 9.32889 10.6747 9.18863L10.533 8.65979C10.5079 8.56628 10.521 8.46665 10.5694 8.38282C10.6178 8.29899 10.6975 8.23781 10.791 8.21276C10.8846 8.1877 10.9842 8.20082 11.068 8.24922C11.1519 8.29762 11.213 8.37735 11.2381 8.47085L11.4743 9.35226C11.5118 9.49252 11.6036 9.6121 11.7293 9.6847C11.8551 9.75731 12.0045 9.77698 12.1448 9.7394C12.2851 9.70182 12.4046 9.61006 12.4772 9.4843C12.5498 9.35855 12.5695 9.20911 12.5319 9.06885L12.4847 8.89257C12.4597 8.79906 12.4728 8.69944 12.5212 8.6156C12.5696 8.53177 12.6493 8.47059 12.7428 8.44554C12.8363 8.42048 12.9359 8.4336 13.0198 8.482C13.1036 8.5304 13.1648 8.61013 13.1898 8.70363L13.6149 10.2902Z" fill="#6B7280"/>
-<path d="M10.1501 2.64999C11.5501 0.949986 10.9201 0.379986 9.08014 0.719986C6.14014 1.26999 2.20014 3.86999 1.16014 5.67999C0.350141 7.09999 1.68014 7.18999 3.66014 6.62999M2.57014 5.90999L3.86014 6.55999L3.14014 7.71999" stroke-linecap="round" stroke-linejoin="round" stroke="#6B7280"/>
-</g>
-<defs>
-<clipPath id="clip0_4476_2029">
-<rect width="16" height="16" fill="white"/>
-</clipPath>
-</defs>
-</svg>Drag to rotate</div>
+  <div class="hint" id="hint"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#6B7280" d="M12.4594 7.38785C12.2905 7.43263 12.131 7.50736 11.9885 7.60848C11.7679 7.35385 11.4659 7.18339 11.1339 7.126C10.8019 7.06861 10.4602 7.12783 10.1669 7.29361L9.87167 6.19185C9.77145 5.81783 9.52676 5.49893 9.19142 5.30533C8.85608 5.11172 8.45757 5.05925 8.08354 5.15947C7.70952 5.25969 7.39063 5.50438 7.19702 5.83972C7.00341 6.17506 6.95095 6.57358 7.05117 6.9476L7.84034 9.89282C7.53873 9.69009 7.17235 9.60713 6.81283 9.66015C6.45331 9.71318 6.12648 9.89838 5.89625 10.1796C5.66601 10.4607 5.54891 10.8177 5.56785 11.1806C5.58678 11.5435 5.74038 11.8863 5.99862 12.142L6.30217 12.4499C8.51985 14.7011 9.53276 15.7296 11.7046 15.1476C12.7792 14.8584 13.6952 14.1547 14.2517 13.191C14.8081 12.2272 14.9595 11.082 14.6726 10.0068L14.2475 8.42022C14.1473 8.0462 13.9026 7.72731 13.5673 7.5337C13.2319 7.3401 12.8334 7.28763 12.4594 7.38785ZM13.6149 10.2902C13.8269 11.0849 13.715 11.9313 13.3037 12.6436C12.8924 13.356 12.2154 13.8761 11.4211 14.0899C9.92275 14.4914 9.33389 13.9667 7.08152 11.6794L6.77705 11.3699C6.7766 11.369 6.77632 11.3679 6.77623 11.3668C6.70777 11.2984 6.66932 11.2055 6.66933 11.1087C6.66934 11.0119 6.70781 10.919 6.77628 10.8506C6.84476 10.7821 6.93762 10.7436 7.03444 10.7437C7.13126 10.7437 7.22412 10.7821 7.29257 10.8506C7.29663 10.8552 7.30102 10.8592 7.30552 10.8637L8.48301 11.9652C8.57001 12.0457 8.68076 12.0957 8.79863 12.1079C8.9165 12.12 9.03513 12.0936 9.1367 12.0326C9.23827 11.9715 9.31731 11.8792 9.36193 11.7694C9.40656 11.6597 9.41437 11.5384 9.38419 11.4238L8.10886 6.66419C8.0838 6.57069 8.09692 6.47106 8.14532 6.38722C8.19372 6.30339 8.27344 6.24222 8.36695 6.21716C8.46046 6.19211 8.56008 6.20522 8.64392 6.25362C8.72775 6.30203 8.78893 6.38175 8.81398 6.47525L9.61697 9.47204C9.65455 9.6123 9.74631 9.73188 9.87206 9.80449C9.99781 9.87709 10.1473 9.89676 10.2875 9.85918C10.4278 9.8216 10.5474 9.72984 10.62 9.60409C10.6926 9.47833 10.7122 9.32889 10.6747 9.18863L10.533 8.65979C10.5079 8.56628 10.521 8.46665 10.5694 8.38282C10.6178 8.29899 10.6975 8.23781 10.791 8.21276C10.8846 8.1877 10.9842 8.20082 11.068 8.24922C11.1519 8.29762 11.213 8.37735 11.2381 8.47085L11.4743 9.35226C11.5118 9.49252 11.6036 9.6121 11.7293 9.6847C11.8551 9.75731 12.0045 9.77698 12.1448 9.7394C12.2851 9.70182 12.4046 9.61006 12.4772 9.4843C12.5498 9.35855 12.5695 9.20911 12.5319 9.06885L12.4847 8.89257C12.4597 8.79906 12.4728 8.69944 12.5212 8.6156C12.5696 8.53177 12.6493 8.47059 12.7428 8.44554C12.8363 8.42048 12.9359 8.4336 13.0198 8.482C13.1036 8.5304 13.1648 8.61013 13.1898 8.70363L13.6149 10.2902Z"/><path d="M10.1501 2.64999C11.5501 0.949986 10.9201 0.379986 9.08014 0.719986C6.14014 1.26999 2.20014 3.86999 1.16014 5.67999C0.350141 7.09999 1.68014 7.18999 3.66014 6.62999M2.57014 5.90999L3.86014 6.55999L3.14014 7.71999" fill="none" stroke="#6B7280" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to rotate</div>
 </section>
 
 <section class="sheet" id="contact" aria-modal="true" role="dialog" aria-label="Contact and Resellers">
@@ -4241,12 +4233,16 @@ function loadThroughManager(){
       c.beginPath();c.arc(w/2,h/2+8,30,-Math.PI/2+.75,Math.PI*1.5-.75);c.stroke();
       c.beginPath();c.moveTo(w/2,h/2-34);c.lineTo(w/2,h/2+4);c.stroke();
     },'pw');
-    canvasToTex(256,64,(c,w,h)=>{
+    canvasToTex(512,128,(c,w,h)=>{
       c.clearRect(0,0,w,h);c.fillStyle='#8B9098';
-      c.font='600 32px ui-sans-serif, system-ui, sans-serif';c.textBaseline='middle';c.fillText('Gridlie',56,h/2+2);
-      c.save();c.translate(14,h/2);c.fillStyle='#8B9098';
-      const p=(x,y)=>{c.beginPath();c.moveTo(x+5,y);c.lineTo(x+15,y);c.lineTo(x+10,y+8);c.lineTo(x,y+8);c.closePath();c.fill();};
-      p(9,-15);p(20,-15);p(4,-5);p(15,-5);p(-1,5);p(10,5);c.restore();
+      /* Concept 07 mark (logos-r2/gridlie-r2-07-mark.svg), paths 0–154 × 0–100 */
+      const cells=[[54,0,76,0,64.12,22,42.12,22],[80,0,102,0,90.12,22,68.12,22],[106,0,128,0,116.12,22,94.12,22],[132,0,154,0,142.12,22,120.12,22],[65.96,26,87.96,26,76.08,48,54.08,48],[91.96,26,113.96,26,102.08,48,80.08,48],[117.96,26,139.96,26,128.08,48,106.08,48],[25.92,52,47.92,52,36.04,74,14.04,74],[77.92,52,99.92,52,88.04,74,66.04,74],[103.92,52,125.92,52,114.04,74,92.04,74],[11.88,78,33.88,78,22,100,0,100],[37.88,78,59.88,78,48,100,26,100],[63.88,78,85.88,78,74,100,52,100],[89.88,78,111.88,78,100,100,78,100]];
+      const mh=84,mw=mh*1.54,mx=10,my=(h-mh)/2;
+      c.save();c.translate(mx,my);c.scale(mh/100,mh/100);
+      for(const p of cells){c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3]);c.lineTo(p[4],p[5]);c.lineTo(p[6],p[7]);c.closePath();c.fill();}
+      c.restore();
+      c.font='600 64px "Instrument Sans", ui-sans-serif, system-ui, sans-serif';c.textBaseline='middle';
+      c.fillText('Gridlie',mx+mw+16,h/2+2);
     },'lg');
   });
 }
